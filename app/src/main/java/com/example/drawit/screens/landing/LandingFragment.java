@@ -11,13 +11,17 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import com.example.drawit.R;
 import com.example.drawit.core.BaseFragment;
+import com.example.drawit.screens.login.LoginFragment;
 import com.example.drawit.screens.register.RegisterViewModel;
 
 public class LandingFragment extends BaseFragment<LandingViewModel> {
 
+
+    Button btnToLogin, btnToRegister;
     public static LandingFragment newInstance() {
         return new LandingFragment();
     }
@@ -33,7 +37,31 @@ public class LandingFragment extends BaseFragment<LandingViewModel> {
     {
         super.onViewCreated(view, savedInstanceState);
         viewModel = getViewModel(LandingViewModel.class);
+
+        btnToLogin = view.findViewById(R.id.btn_landing_to_login);
+        btnToRegister = view.findViewById(R.id.btn_landing_to_register);
+
+
+        btnToLogin.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                navigationHost.navigateTo(LoginFragment.newInstance(),true);
+            }
+        });
+
+
+        btnToRegister.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view)
+            {
+                navigationHost.navigateTo(LoginFragment.newInstance(),true);
+            }
+        });
     }
+
 
     @NonNull
     @Override
