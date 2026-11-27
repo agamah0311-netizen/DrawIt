@@ -13,10 +13,10 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.drawit.R;
+import com.example.drawit.core.BaseFragment;
+import com.example.drawit.core.BaseViewModel;
 
-public class SplashFragment extends Fragment {
-
-    private SplashViewModel mViewModel;
+public class SplashFragment extends BaseFragment<SplashViewModel> {
 
     public static SplashFragment newInstance() {
         return new SplashFragment();
@@ -29,10 +29,20 @@ public class SplashFragment extends Fragment {
     }
 
     @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-        mViewModel = new ViewModelProvider(this).get(SplashViewModel.class);
-        // TODO: Use the ViewModel
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        viewModel = getViewModel(SplashViewModel.class);
     }
 
+    @NonNull
+    @Override
+    protected String getTitle()
+    {
+        return "";
+    }
+
+    @Override
+    protected boolean shouldShowBackButton() {
+        return false;
+    }
 }

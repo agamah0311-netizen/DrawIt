@@ -2,6 +2,8 @@ package com.example.drawit.screens.splash;
 
 import androidx.lifecycle.ViewModel;
 
-public class SplashViewModel extends ViewModel {
+import com.example.drawit.core.BaseViewModel;
+
+public class SplashViewModel extends BaseViewModel {
     // TODO: Implement the ViewModel
 }
