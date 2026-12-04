@@ -14,13 +14,14 @@ import com.example.drawit.screens.register.RegisterViewModel;
 
 public class HomeFragment extends BaseFragment<HomeViewModel> {
 
-    public static HomeFragment newInstance() {
+    public static HomeFragment newInstance()
+    {
         return new HomeFragment();
     }
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState)
+    {
         return inflater.inflate(R.layout.fragment_home, container, false);
     }
 
